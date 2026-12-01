@@ -495,7 +495,7 @@ function loadGoals() {
   } catch (error) {
     storageAvailable = false;
     showNotice("Couldn't load saved data. Check browser storage.");
-    console.error("Could not read Tabi Fund data.", error);
+    console.error("Could not read My Life Goals data.", error);
     return [];
   }
 }
@@ -513,7 +513,7 @@ function persistGoals() {
     return true;
   } catch (error) {
     showNotice("Couldn't save. Check storage space or privacy settings.");
-    console.error("Could not save Tabi Fund data.", error);
+    console.error("Could not save My Life Goals data.", error);
     return false;
   }
 }
