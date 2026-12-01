@@ -1413,6 +1413,14 @@ h2 {
   background: #864638;
 }
 
+.reset-data-button {
+  margin-top: 14px;
+}
+
+.reset-data-button[hidden] {
+  display: none;
+}
+
 .empty-state {
   padding: 34px 20px;
   border: 1px dashed rgb(173 134 76 / 58%);

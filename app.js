@@ -18,6 +18,7 @@ const elements = {
   totalRemaining: document.querySelector("#total-remaining"),
   monthlyTotal: document.querySelector("#monthly-total"),
   goalCount: document.querySelector("#goal-count"),
+  resetData: document.querySelector("#reset-data"),
   stampCount: document.querySelector("#stamp-count"),
   stampCollection: document.querySelector("#stamp-collection"),
   notice: document.querySelector("#notice"),
@@ -580,6 +581,16 @@ function deletePhotoRecords(ids) {
   });
 }
 
+function clearPhotoRecords() {
+  return new Promise((resolve, reject) => {
+    const transaction = photoDatabase.transaction(PHOTO_STORE, "readwrite");
+    transaction.objectStore(PHOTO_STORE).clear();
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error || new Error("Could not clear photos."));
+    transaction.onabort = () => reject(transaction.error || new Error("Photo reset was interrupted."));
+  });
+}
+
 function deletePhotosForGoal(goalId) {
   return new Promise((resolve, reject) => {
     const transaction = photoDatabase.transaction(PHOTO_STORE, "readwrite");
@@ -1034,6 +1045,7 @@ function renderStampCollection(newStampIds = []) {
 function render(newStampIds = []) {
   elements.goalsList.replaceChildren(...goals.map(renderGoal));
   elements.emptyState.hidden = goals.length > 0;
+  elements.resetData.hidden = goals.length === 0;
   elements.goalCount.textContent = `${goals.length} ${goals.length === 1 ? "goal" : "goals"}`;
   renderStampCollection(newStampIds);
 
@@ -1062,6 +1074,48 @@ function render(newStampIds = []) {
 
   animateFlightTo(progressRatio);
 }
+
+elements.resetData.addEventListener("click", async () => {
+  if (goals.length === 0) return;
+  if (!photoStorageReady) {
+    showNotice("Wait for photo storage to finish loading before resetting.");
+    return;
+  }
+  if (!window.confirm("Reset all goals, amounts, stamps, miles, and photos on this browser? This cannot be undone.")) {
+    return;
+  }
+
+  const previous = { goals, stamps, miles, mileageRemainder };
+  goals = [];
+  stamps = [];
+  miles = 0;
+  mileageRemainder = 0;
+  if (!persistGoals()) {
+    ({ goals, stamps, miles, mileageRemainder } = previous);
+    render();
+    return;
+  }
+
+  elements.form.reset();
+  elements.celebration.hidden = true;
+  clearNotice();
+
+  try {
+    if (!photoDatabase) throw new Error("Photo storage is unavailable.");
+    await clearPhotoRecords();
+    tripPhotos.forEach((photo) => {
+      const url = photoUrls.get(photo.id);
+      if (url) URL.revokeObjectURL(url);
+    });
+    photoUrls.clear();
+    tripPhotos = [];
+    showNotice("All goals, savings, stamps, miles, and photos were reset.");
+  } catch (error) {
+    showNotice("Goals and savings were reset, but some photos couldn't be deleted.");
+    console.error("Could not reset trip photos.", error);
+  }
+  render();
+});
 
 elements.form.addEventListener("submit", (event) => {
   event.preventDefault();
