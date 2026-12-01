@@ -1,379 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="ja">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#a9def0">
-    <title>Tabi Fund — Save for more</title>
+    <title>Tabi Fund — 旅も夢も</title>
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
-    <div class="sky-backdrop" aria-hidden="true"></div>
-    <svg class="stamp-art-library" aria-hidden="true" focusable="false">
-      <symbol id="stamp-art-mountain" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#dcecf0"/>
-        <circle cx="74" cy="18" r="7" fill="#f2c86f"/>
-        <path d="M7 54 32 21l18 24 12-17 27 26v6H7Z" fill="#72939a"/>
-        <path d="m25 30 7-9 8 11-6-3-3 4Zm31 9 6-11 9 12-7-3-3 4Z" fill="#f8f2df"/>
-        <path d="M7 53q17-9 34 0t46 0v7H7Z" fill="#b9d1c4"/>
-      </symbol>
-      <symbol id="stamp-art-city" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e5edf0"/>
-        <circle cx="74" cy="17" r="7" fill="#eabf70"/>
-        <path d="M10 55V34h15v21M29 55V21h17v34M50 55V30h15v25M69 55V25h17v30" fill="#8a9da0"/>
-        <path d="M35 28h4m-4 8h4m-4 8h4m21-9h3m-3 8h3m11-6h4m-4 8h4" stroke="#f8e6b6" stroke-width="2"/>
-        <path d="M7 55h82v5H7Z" fill="#b1c2b6"/>
-      </symbol>
-      <symbol id="stamp-art-ocean" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#dbeef0"/>
-        <circle cx="70" cy="19" r="9" fill="#f2c86f"/>
-        <path d="M3 36q11-8 22 0t22 0 22 0 25 0v26H3Z" fill="#6597a0"/>
-        <path d="M3 44q11-8 22 0t22 0 22 0 25 0M3 53q11-8 22 0t22 0 22 0 25 0" fill="none" stroke="#d8e9dc" stroke-linecap="round" stroke-width="2"/>
-        <path d="M19 36q10-2 17 2" fill="none" stroke="#f8f2df" stroke-width="2"/>
-      </symbol>
-      <symbol id="stamp-art-temple" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f0e9dc"/>
-        <circle cx="73" cy="17" r="7" fill="#eabc69"/>
-        <path d="M13 29 48 13l35 16H13Z" fill="#a45c4d"/>
-        <path d="M18 31h60v5H18Zm6 5h48v6H24Zm-4 20h56v4H20Z" fill="#80594b"/>
-        <path d="M29 42h6v14h-6Zm24 0h6v14h-6Z" fill="#a45c4d"/>
-        <path d="M15 57h66" stroke="#668378" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-camp" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e1ece5"/>
-        <circle cx="72" cy="17" r="7" fill="#f0c86c"/>
-        <path d="M7 54 27 31l15 18 18-27 29 32v7H7Z" fill="#829a88"/>
-        <path d="m49 55 15-23 16 23Z" fill="#b67557"/>
-        <path d="m58 55 6-10 7 10Z" fill="#f4dfb6"/>
-        <path d="M13 56h70" stroke="#58776d" stroke-linecap="round" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-camera" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e7ecec"/>
-        <path d="M23 23h12l4-6h18l5 6h11a5 5 0 0 1 5 5v21a5 5 0 0 1-5 5H23a5 5 0 0 1-5-5V28a5 5 0 0 1 5-5Z" fill="#546f79"/>
-        <circle cx="49" cy="37" r="13" fill="#d6b775"/>
-        <circle cx="49" cy="37" r="8" fill="#769ba0"/>
-        <circle cx="49" cy="37" r="4" fill="#dbe8e4"/>
-        <circle cx="69" cy="29" r="2" fill="#f6e8c6"/>
-        <path d="M26 29h7" stroke="#f2d89e" stroke-linecap="round" stroke-width="2"/>
-      </symbol>
-      <symbol id="stamp-art-concert" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e9e3eb"/>
-        <path d="M13 12 35 48H18Zm70 0L61 48h17Z" fill="#d4b0a3" opacity=".8"/>
-        <path d="M16 48h64v12H16Z" fill="#625c73"/>
-        <circle cx="35" cy="35" r="5" fill="#d8b36c"/>
-        <circle cx="49" cy="32" r="6" fill="#a45c4d"/>
-        <circle cx="63" cy="36" r="5" fill="#78928c"/>
-        <path d="M36 40v9m13-11v10m14-7v8" stroke="#f2eadc" stroke-width="2"/>
-        <path d="M44 11v13l9-2V9Z" fill="#80594b"/>
-        <circle cx="43" cy="25" r="3" fill="#80594b"/>
-      </symbol>
-      <symbol id="stamp-art-gift" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f0e7dc"/>
-        <path d="M20 30h56v28H20Z" fill="#a45c4d"/>
-        <path d="M16 24h64v10H16Z" fill="#c17d61"/>
-        <path d="M44 24h9v34h-9Z" fill="#e9ca7a"/>
-        <path d="M48 23c-15 0-17-13-8-13 6 0 8 7 8 13Zm1 0c15 0 17-13 8-13-6 0-8 7-8 13Z" fill="none" stroke="#d4b56d" stroke-width="4" stroke-linecap="round"/>
-        <path d="M25 42h10m27 0h8" stroke="#f3dfb2" stroke-linecap="round" stroke-width="2"/>
-      </symbol>
-      <symbol id="stamp-art-fuji" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#dcecf0"/>
-        <circle cx="72" cy="17" r="8" fill="#e69a72"/>
-        <path d="M12 54 48 13l36 41v6H12Z" fill="#657f91"/>
-        <path d="m37 26 11-13 12 14-9-5-4 5-4-4Z" fill="#fff5df"/>
-        <path d="M8 55q16-5 32 0t48 0v5H8Z" fill="#b9d1c4"/>
-      </symbol>
-      <symbol id="stamp-art-eiffel" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e4eef0"/>
-        <circle cx="73" cy="17" r="7" fill="#efc474"/>
-        <path d="M48 12 32 55h32L48 12Zm-5 15h10m-15 13h20m-25 12h30" fill="#a45c4d" stroke="#805043" stroke-linecap="round" stroke-width="2"/>
-        <path d="M44 28h8M39 41h18M33 54h30" stroke="#f1dfbf" stroke-width="2"/>
-        <path d="M20 57h56" stroke="#78928c" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-colosseum" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f0e7d8"/>
-        <circle cx="74" cy="17" r="7" fill="#edc574"/>
-        <path d="M13 55V27q35-23 70 0v28Z" fill="#bd8c68"/>
-        <path d="M19 30q29-18 58 0" fill="none" stroke="#805d4e" stroke-width="3"/>
-        <path d="M22 37v18m13-18v18m13-18v18m13-18v18m13-18v18" stroke="#f1ddbd" stroke-linecap="round" stroke-width="5"/>
-        <path d="M10 56h76" stroke="#82644e" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-liberty" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#dcebef"/>
-        <path d="M11 53h74v8H11Z" fill="#76959a"/>
-        <path d="M39 32h18l5 23H34Z" fill="#6c9188"/>
-        <path d="M38 31q10-11 20 0l-2 7H40Z" fill="#6c9188"/>
-        <path d="M48 12v17m-11-6 4 2m14-2-4 2m-13-8 5 4m15-4-5 4m-1-12-3 10" stroke="#6c9188" stroke-linecap="round" stroke-width="3"/>
-        <path d="M60 14 67 8v14h-7Z" fill="#d59e62"/>
-        <path d="M58 24h11" stroke="#d59e62" stroke-width="2"/>
-      </symbol>
-      <symbol id="stamp-art-bigben" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e6ece8"/>
-        <circle cx="72" cy="17" r="7" fill="#edc474"/>
-        <path d="M35 55V18h8V9h10v9h8v37Z" fill="#a99172"/>
-        <path d="M33 24h30M38 29h20v15H38Z" fill="#82684e"/>
-        <circle cx="48" cy="36" r="7" fill="#f3e7c9"/>
-        <path d="M48 31v5l4 2" fill="none" stroke="#80594b" stroke-linecap="round" stroke-width="1.5"/>
-        <path d="M31 55h34v5H31Z" fill="#6f8a7f"/>
-      </symbol>
-      <symbol id="stamp-art-opera" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#dcecf0"/>
-        <circle cx="73" cy="17" r="7" fill="#efc474"/>
-        <path d="M9 49q14-25 28-4 7-30 23-5 9-17 26-2v18H9Z" fill="#f4eee1"/>
-        <path d="m12 49 25-4m3 1 19-9m4 4 21-7" stroke="#a9aca2" stroke-width="1.5"/>
-        <path d="M8 55q13-5 26 0t26 0 28 0v6H8Z" fill="#63919a"/>
-        <path d="M8 58h80" stroke="#d9e8dd" stroke-width="1.5"/>
-      </symbol>
-      <symbol id="stamp-art-seoul" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e3eceb"/>
-        <circle cx="73" cy="17" r="7" fill="#eec875"/>
-        <path d="M7 52 24 34l14 14 17-21 34 29v6H7Z" fill="#82978b"/>
-        <path d="M46 47V24h8v23m-12-23h16m-14-4h12" stroke="#a45c4d" stroke-linecap="round" stroke-width="2"/>
-        <path d="M43 32h14m-14 8h14" stroke="#f4e3bf" stroke-width="2"/>
-        <path d="M8 56h80" stroke="#58776d" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-taipei" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e2edf0"/>
-        <circle cx="73" cy="17" r="7" fill="#ecc16e"/>
-        <path d="M37 55V17h22v38Z" fill="#668c91"/>
-        <path d="m34 17 14-9 14 9ZM40 26h16m-16 8h16m-16 8h16m-16 8h16" stroke="#ead59c" stroke-width="2"/>
-        <path d="M45 55V19m6 36V19" stroke="#d7e5df" stroke-width="1.5"/>
-        <path d="M23 56h50" stroke="#78928c" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-great-wall" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e7ece5"/>
-        <circle cx="73" cy="17" r="7" fill="#eec16f"/>
-        <path d="M5 52 22 32l14 12 17-23 18 26 10-12 11 17v8H5Z" fill="#81978a"/>
-        <path d="m12 46 14-7 11 7 13-9 12 8 14-7" fill="none" stroke="#b87458" stroke-linecap="round" stroke-width="5"/>
-        <path d="m12 43 2-7 6-1 1 8m14 4 2-8 6-1 1 8m18 0 2-8 6-1 1 8" fill="#d6b17c"/>
-      </symbol>
-      <symbol id="stamp-art-pyramid" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f0e5d1"/>
-        <circle cx="73" cy="17" r="7" fill="#e8b96c"/>
-        <path d="M14 54 42 21l27 33Z" fill="#c69b65"/>
-        <path d="m42 21 27 33H45Z" fill="#a77c56"/>
-        <path d="M8 56h78" stroke="#b87854" stroke-width="3"/>
-        <path d="M18 45h11m42 3h10" stroke="#d5b882" stroke-linecap="round" stroke-width="2"/>
-      </symbol>
-      <symbol id="stamp-art-taj" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e7eff0"/>
-        <circle cx="74" cy="17" r="7" fill="#eec474"/>
-        <path d="M19 54V35h58v19Zm7-19q22-27 44 0" fill="#f6f0e2" stroke="#958d7f" stroke-width="1.5"/>
-        <path d="M43 54V40q5-7 10 0v14ZM14 54V31h6v23m56 0V31h6v23" fill="#e8dfcf" stroke="#958d7f" stroke-width="1"/>
-        <path d="M9 56h78" stroke="#78928c" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-sagrada" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e9e9df"/>
-        <circle cx="74" cy="17" r="7" fill="#efc474"/>
-        <path d="M20 55V32l7-9 7 9v23m10 0V22l7-11 7 11v33m10 0V31l7-10 7 10v24Z" fill="#bc906b"/>
-        <path d="M24 37h6m-6 7h6m17-16h6m-6 8h6m-6 8h6m17-5h6m-6 7h6" stroke="#f4e7c9" stroke-width="2"/>
-        <path d="M14 56h68" stroke="#708b83" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-apple" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f1e8dc"/>
-        <path d="M48 22c-15-12-29 1-23 20 4 14 13 17 23 10 10 7 19 4 23-10 6-19-8-32-23-20Z" fill="#bd6552"/>
-        <path d="M49 22q-2-9 4-14" fill="none" stroke="#725b42" stroke-width="3"/>
-        <path d="M52 13q10-8 17-2-5 8-17 7Z" fill="#799078"/>
-        <path d="M8 56h80" stroke="#82968a" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-pine" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e2ece9"/>
-        <path d="M7 51q18-10 36 0t45 0v10H7Z" fill="#6d9aa0"/>
-        <path d="M28 52V24m-12 9 12-17 12 17Zm29 19V20m-14 11 14-20 14 20Zm18 21V27m-10 9 10-14 10 14Z" fill="#547768"/>
-        <path d="M7 55q18-4 36 0t45 0" fill="none" stroke="#e8d6a8" stroke-width="2"/>
-      </symbol>
-      <symbol id="stamp-art-mask" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#eee7dd"/>
-        <path d="m28 24-9-13 18 7m31 6 9-13-18 7" fill="#a45c4d"/>
-        <path d="M27 21q21-12 42 0l-4 28q-17 17-34 0Z" fill="#c47b58"/>
-        <path d="m29 31 13 3m25-3-13 3" stroke="#4b4140" stroke-linecap="round" stroke-width="4"/>
-        <path d="M39 45q9 7 18 0" fill="none" stroke="#62423a" stroke-width="3"/>
-        <path d="M8 57h80" stroke="#8c7862" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-cherry" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f0e9dd"/>
-        <path d="M48 17 35 40m13-23 17 22" fill="none" stroke="#6b8065" stroke-width="3"/>
-        <path d="M47 19q-4-10-12-8m13 8q5-10 13-9" fill="none" stroke="#71896c" stroke-width="2"/>
-        <circle cx="34" cy="45" r="11" fill="#a94f4d"/>
-        <circle cx="65" cy="45" r="11" fill="#c46855"/>
-        <circle cx="30" cy="41" r="2" fill="#f1d8b6"/>
-        <circle cx="61" cy="41" r="2" fill="#f1d8b6"/>
-      </symbol>
-      <symbol id="stamp-art-castle" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e8ede8"/>
-        <circle cx="75" cy="16" r="7" fill="#edc474"/>
-        <path d="M16 53V34h12V25l8 6v-8l9 7v-9l9 9v-7l9 8v-6l9 6h7v22Z" fill="#f1e7d5" stroke="#967a5c" stroke-width="1.5"/>
-        <path d="M10 55h76" stroke="#718c7e" stroke-width="3"/>
-        <path d="M42 53V41q6-8 12 0v12m-27-9h7m30 0h8" fill="#a45c4d"/>
-      </symbol>
-      <symbol id="stamp-art-flower" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e8eee8"/>
-        <path d="M48 33v24m0-14q-10-10-18-3 6 10 18 7m0-1q10-9 18-3-5 10-18 6" fill="#799078"/>
-        <g fill="#c77968">
-          <ellipse cx="48" cy="20" rx="6" ry="11"/><ellipse cx="48" cy="20" rx="6" ry="11" transform="rotate(72 48 26)"/>
-          <ellipse cx="48" cy="20" rx="6" ry="11" transform="rotate(144 48 26)"/><ellipse cx="48" cy="20" rx="6" ry="11" transform="rotate(216 48 26)"/>
-          <ellipse cx="48" cy="20" rx="6" ry="11" transform="rotate(288 48 26)"/>
-        </g>
-        <circle cx="48" cy="26" r="5" fill="#edc474"/>
-      </symbol>
-      <symbol id="stamp-art-onsen" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e6efec"/>
-        <path d="M9 49 24 30l13 13 17-25 34 31v13H9Z" fill="#82978b"/>
-        <path d="M20 49q14-7 28 0t28 0v10H20Z" fill="#6b9da0"/>
-        <path d="M35 42q-6-6 0-12m12 12q-6-6 0-12m12 12q-6-6 0-12" fill="none" stroke="#f7f0dc" stroke-linecap="round" stroke-width="2.5"/>
-      </symbol>
-      <symbol id="stamp-art-tower" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e2edf0"/>
-        <circle cx="73" cy="16" r="7" fill="#efc474"/>
-        <path d="M48 8 34 55h28L48 8Zm-8 27h16m-21 11h26m-29 9h32" fill="#a45c4d" stroke="#805043" stroke-linecap="round" stroke-width="2"/>
-        <path d="M8 56h80" stroke="#79918a" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-dinosaur" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e6ece2"/>
-        <path d="M15 43q4-18 23-17l10-9 8 3 2 9 10 2 9 9-5 5-9-3-5 9-8-2 2-9-12 1-5 11h-7l1-12-9 8H13Z" fill="#6f8b70"/>
-        <circle cx="58" cy="25" r="2" fill="#f5e6bf"/>
-        <path d="M21 51h9m23 0h9" stroke="#526d5b" stroke-linecap="round" stroke-width="3"/>
-        <path d="M8 56h80" stroke="#9e8a65" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-cabin" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e7ede8"/>
-        <path d="M15 31 48 12l33 19v27H15Z" fill="#c2a983"/>
-        <path d="m10 32 38-23 38 23-4 5-34-20-34 20Z" fill="#805d4e"/>
-        <path d="M41 39h14v19H41Zm-17-1h10v9H24Zm38 0h10v9H62Z" fill="#6f8d83"/>
-        <path d="M8 58h80" stroke="#718a7e" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-tea" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e6eee6"/>
-        <path d="M10 50q18-16 36 0t40 0v10H10Z" fill="#789278"/>
-        <path d="M19 48q15-13 30 0m-9-8q14-12 28 0m-12 14q13-12 26 0" fill="none" stroke="#a8bd91" stroke-width="4"/>
-        <path d="M39 24h24l-3 15H42Z" fill="#f3e5cb" stroke="#947b5c" stroke-width="2"/>
-        <path d="M63 27q12-2 5 8h-8" fill="none" stroke="#947b5c" stroke-width="2"/>
-        <path d="M44 21q-4-6 0-9m8 9q-4-6 0-9" fill="none" stroke="#82978b" stroke-linecap="round" stroke-width="2"/>
-      </symbol>
-      <symbol id="stamp-art-deer" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e8eee8"/>
-        <path d="M26 30q4-9 19-8 15-1 19 8l-3 15H32Z" fill="#a77c56"/>
-        <path d="m35 23-7-12m7 9-12-5m38 8 7-12m-7 9 12-5" fill="none" stroke="#806548" stroke-linecap="round" stroke-width="2.5"/>
-        <path d="M37 44v12m18-12v12m-18-17h1m17 0h1" stroke="#725a43" stroke-linecap="round" stroke-width="3"/>
-        <circle cx="39" cy="31" r="2" fill="#f4e6cc"/><circle cx="57" cy="31" r="2" fill="#f4e6cc"/>
-      </symbol>
-      <symbol id="stamp-art-waterfall" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e4ece8"/>
-        <path d="M8 48 24 22l14 15 13-23 18 22 11-13 9 25v12H8Z" fill="#829487"/>
-        <path d="M45 18h13v30H45Zm-5 30h23v10H40Z" fill="#79aeb0"/>
-        <path d="M8 57q19-5 38 0t42 0" fill="none" stroke="#d8e8dc" stroke-width="2"/>
-      </symbol>
-      <symbol id="stamp-art-dune" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f1e6d3"/>
-        <circle cx="73" cy="17" r="8" fill="#e9bb6f"/>
-        <path d="M5 53q23-28 47-5 20-27 39-2v16H5Z" fill="#c49b68"/>
-        <path d="M7 55q21-19 41-4m6 5q16-18 34-8" fill="none" stroke="#e5c995" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-peach" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f2e9df"/>
-        <path d="M48 21q-22-12-24 9-2 21 24 26 26-5 24-26-2-21-24-9Z" fill="#d98777"/>
-        <path d="M48 22q1 23 0 32" fill="none" stroke="#a85f54" stroke-width="2"/>
-        <path d="M49 20q3-13 17-10-4 12-17 13Z" fill="#799078"/>
-        <path d="M12 57h72" stroke="#839486" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-torii" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#dcecef"/>
-        <circle cx="73" cy="16" r="7" fill="#efc474"/>
-        <path d="M12 49q18-8 36 0t36 0v12H12Z" fill="#6c9aa0"/>
-        <path d="M30 54V28m36 26V28M23 27h50m-46-6h42" stroke="#a64d42" stroke-linecap="square" stroke-width="5"/>
-        <path d="M23 21q25 8 50 0" fill="none" stroke="#a64d42" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-bridge" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e5ece8"/>
-        <path d="M8 50q20-25 40 0 20-25 40 0v12H8Z" fill="#6d9aa0"/>
-        <path d="M14 36h68m-63 0q1 22 19 22t19-22q1 22 19 22t19-22" fill="none" stroke="#b77b59" stroke-width="4"/>
-        <path d="M8 59h80" stroke="#e8d7b6" stroke-width="2"/>
-      </symbol>
-      <symbol id="stamp-art-festival" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#eee8dd"/>
-        <path d="M18 10v46m30-46v46m30-46v46" stroke="#8b7964" stroke-width="2"/>
-        <path d="M12 18h13l-2 18h-9Zm30 0h13l-2 18h-9Zm30 0h13l-2 18h-9Z" fill="#bb6651"/>
-        <path d="M17 23h5m25 0h5m25 0h5" stroke="#f2d89b" stroke-width="2"/>
-        <path d="M8 57h80" stroke="#71867b" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-udon" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f0e9dc"/>
-        <path d="M20 31h56q-3 25-28 25T20 31Z" fill="#a45c4d"/>
-        <path d="M26 32q22 11 44 0" fill="none" stroke="#f3dfb2" stroke-width="3"/>
-        <path d="M34 30q-7-12 5-13 8 1 4 12m6 1q-5-17 8-16 8 2 1 17" fill="none" stroke="#e8d5a5" stroke-linecap="round" stroke-width="3"/>
-        <path d="M17 31h62" stroke="#82644e" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-orange" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#f2eadc"/>
-        <circle cx="48" cy="37" r="19" fill="#df934f"/>
-        <path d="M48 18v-6m0 7q9-11 18-4-8 9-18 6Z" fill="#799078"/>
-        <path d="M39 30q8-5 17 0" fill="none" stroke="#f4c77c" stroke-linecap="round" stroke-width="2"/>
-        <path d="M8 57h80" stroke="#829486" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-street-food" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#eee8df"/>
-        <path d="M17 28h62v29H17Z" fill="#a45c4d"/>
-        <path d="M13 28h70l-7-10H21Z" fill="#d7a35e"/>
-        <path d="M28 34h40v15H28Z" fill="#f1dfbd"/>
-        <path d="M36 39h24m-20 5h16" stroke="#7b6a51" stroke-linecap="round" stroke-width="2"/>
-        <path d="M22 18v-6h10v6m32 0v-6h10v6" fill="#cb795c"/>
-        <path d="M8 57h80" stroke="#74887d" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-balloon" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e5edf0"/>
-        <path d="M49 8q-21 0-20 19 1 14 20 22 19-8 20-22Q70 8 49 8Z" fill="#bd6753"/>
-        <path d="M49 9v39M31 20h36" stroke="#f1d9a8" stroke-width="3"/>
-        <path d="m43 48 2 6h9l2-6m-11 6h9v6h-9Z" fill="#896a4d"/>
-        <path d="M11 57h74" stroke="#84968a" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-volcano" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e8ece6"/>
-        <circle cx="73" cy="17" r="7" fill="#edc474"/>
-        <path d="M8 55 27 34l9 8 13-25 13 23 9-9 17 24v6H8Z" fill="#70877c"/>
-        <path d="m43 27 6-10 5 10Z" fill="#b96751"/>
-        <path d="M46 15q-6-5 0-9m8 10q6-5 1-9" fill="none" stroke="#aaa195" stroke-linecap="round" stroke-width="2"/>
-        <path d="M8 57h80" stroke="#a8845f" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-shisa" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#e9efea"/>
-        <path d="M29 22q19-13 38 0l5 22-12 12H36L24 44Z" fill="#b87752"/>
-        <path d="m31 23-8-12 17 7m25 5 8-12-17 7" fill="#c8875e"/>
-        <path d="M35 34h8m10 0h8" stroke="#473c38" stroke-linecap="round" stroke-width="4"/>
-        <path d="M39 46q9-7 18 0m-9-1v8" fill="none" stroke="#f0dcbb" stroke-linecap="round" stroke-width="3"/>
-        <path d="M8 57h80" stroke="#74887d" stroke-width="3"/>
-      </symbol>
-      <symbol id="stamp-art-skydiving" viewBox="0 0 96 64">
-        <rect x="2" y="2" width="92" height="60" rx="10" fill="#dcecf0"/>
-        <path d="M18 28C22 14 34 8 48 19 62 8 74 14 78 28 68 31 59 29 48 29 37 29 28 31 18 28Z" fill="#bb6651" stroke="#80594b" stroke-width="1.5"/>
-        <path d="M28 17 42 29m26-12L54 29M48 19v10" stroke="#f2dfbd" stroke-width="2"/>
-        <path d="M25 28 43 42M71 28 53 42M48 29v12" fill="none" stroke="#8b7964" stroke-width="1.5"/>
-        <circle cx="48" cy="44" r="3.5" fill="#304e5c"/>
-        <path d="M48 48v7m0-5-7 4m7-4 7 4m-7 1-4 6m4-6 4 6" fill="none" stroke="#304e5c" stroke-linecap="round" stroke-width="2.5"/>
-        <path d="M8 56q8-5 16 0t16 0m32 0q8-5 16 0" fill="none" stroke="#fff8e9" stroke-linecap="round" stroke-width="3"/>
-      </symbol>
-    </svg>
     <header class="topbar">
-      <a class="brand" href="#" aria-label="Tabi Fund home">
+      <a class="brand" href="#" aria-label="Tabi Fund ホーム">
         <span class="brand-mark" aria-hidden="true">T</span>
         <span>tabi fund</span>
       </a>
-      <div class="topbar-note">
-        <span>One goal at a time.</span>
-        <span id="sky-time-label" class="sky-time-label" aria-live="polite">Morning sky</span>
-      </div>
+      <span class="topbar-note">
+        旅も夢も、少しずつ。
+        <span id="sky-time-label" class="sky-time-label"></span>
+      </span>
     </header>
 
     <main class="page-shell">
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-content">
           <p class="eyebrow">YOUR DREAMS, YOUR WAY</p>
-          <h1 id="page-title">Dream it.<br><span>Save for it.</span></h1>
+          <h1 id="page-title">旅も、憧れも。<br><span>積み立てて叶えよう。</span></h1>
+          <p class="intro-copy">行きたい場所も、やってみたいことも。<br>小さな積立から、ひとつずつ現実に。</p>
           <div class="journey-progress">
             <div class="journey-progress-label">
-              <span id="journey-progress-copy">Save for a trip to move the plane.</span>
+              <span id="journey-progress-copy">旅の目標をつくると、飛行機が出発します</span>
               <strong id="journey-progress-percent">0%</strong>
             </div>
-            <div class="journey-track" role="progressbar" aria-label="Trip savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="journey-track" role="progressbar" aria-label="旅行目標全体の進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div id="journey-progress-fill" class="journey-fill"></div>
             </div>
           </div>
@@ -388,40 +46,46 @@
             <text class="map-label start-label" x="72" y="198">START</text>
             <text class="map-label end-label" x="295" y="8">DESTINATION</text>
             <g id="flight-plane" class="flight-plane">
-              <g class="plane-model">
-                <path class="plane-tail" d="M 22 -1.5 L 30 -6 L 38 -4.5 L 34 -0.6 Z" />
-                <path class="plane-fin" d="M 23 -2.5 L 29 -14.5 Q 32 -15.7 35 -14 L 36 -2 Z" />
-                <path class="plane-wing plane-wing-near" d="M 7.43 1.08 L -3.39 2.45 L 20.16 7.43 Z" />
-                <path class="plane-body" d="M -42 0 Q -41 -2.5 -36 -3 L 20 -3.3 Q 31 -3.1 39 -1.4 Q 42 0 39 1.4 Q 31 3.1 20 3.3 L -36 3 Q -41 2.5 -42 0 Z" />
-                <path class="plane-windows" d="M -27 -1.05 H 23" />
-                <path class="plane-cockpit" d="M -39 -1.65 Q -36 -2.8 -32 -2.9 L -33.5 -0.35 L -39 -0.3 Z" />
-                <path class="plane-fin-mark" d="M 29 -5 L 32 -3.7 M 30 -7 L 33 -5.7" />
-              </g>
+              <circle r="17" />
+              <path d="M 15 0 L -8 -5 L -14 -13 L -17 -12 L -14 -3 L -22 -1 L -22 2 L -14 4 L -17 12 L -14 13 L -8 5 Z" />
+            </g>
+            <g class="map-sparkles">
+              <path d="M 82 48v10m-5-5h10M 265 164v8m-4-4h8" />
             </g>
           </svg>
-          <p class="flight-caption"><span>TRAVEL SAVINGS</span><strong>YOUR NEXT TRIP</strong></p>
+          <p class="flight-caption"><span>YOUR TRAVEL SAVINGS</span><strong>旅の積立で、空の旅へ。</strong></p>
           <div class="travel-stickers" aria-hidden="true">
             <span class="boarding-sticker">BOARDING<br><strong>PASS</strong></span>
             <span class="postmark-sticker">TRAVEL<br>LOG<span>№ 01</span></span>
+            <span class="star-sticker">✦</span>
           </div>
         </div>
       </section>
 
-      <section class="overview" aria-label="Savings overview">
+      <section class="overview" aria-label="目標と積立の全体状況">
         <article class="overview-card balance-card">
-          <p class="card-label">Total saved</p>
+          <p class="card-label">目標に積み立てた金額</p>
           <p class="overview-value" id="total-saved">¥0</p>
-          <p class="card-caption">Total across all goals</p>
+          <p class="card-caption">すべての目標の積立合計</p>
+          <div class="balance-decoration" aria-hidden="true">✳</div>
         </article>
         <article class="overview-card">
-          <p class="card-label">Still needed</p>
+          <p class="card-label">目標まであと</p>
           <p class="overview-value" id="total-remaining">¥0</p>
-          <p class="card-caption">To reach all your goals</p>
+          <p class="card-caption">すべての目標まで</p>
         </article>
         <article class="overview-card monthly-card">
-          <p class="card-label">Monthly plan</p>
+          <p class="card-label">今月の積立目安</p>
           <p class="overview-value" id="monthly-total">¥0</p>
-          <p class="card-caption">Suggested amount to save each month</p>
+          <p class="card-caption">目標日から計算した合計</p>
+        </article>
+        <article class="overview-card miles-card">
+          <p class="card-label">SORANOマイル</p>
+          <p class="overview-value" id="total-miles">0</p>
+          <p class="card-caption" id="next-mile-copy">旅行の積立で獲得 · 100円で1マイル</p>
+          <div class="mile-track" role="progressbar" aria-label="次のSORANOマイルまで" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="mile-fill" id="mile-progress"></div>
+          </div>
         </article>
       </section>
 
@@ -431,32 +95,17 @@
       <section class="trips-section" aria-labelledby="trips-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">DREAM LOG · 01</p>
-            <h2 id="trips-title">Your goals</h2>
+            <p class="eyebrow">THE DREAM LIST</p>
+            <h2 id="trips-title">叶えたいこと</h2>
           </div>
-          <div class="roadmap-stats">
-            <span class="route66-shield" aria-hidden="true"><span>U.S.</span><strong>66</strong></span>
-            <span id="goal-count" class="goal-count">0 goals</span>
-          </div>
+          <span id="goal-count" class="goal-count">0件</span>
         </div>
         <div id="goals-list" class="goals-list"></div>
         <div id="empty-state" class="empty-state">
-          <h3>What's next?</h3>
-          <p>A trip, a plan, or something you want.</p>
-          <button class="button button-primary" type="button" data-open-form>Add a goal <span aria-hidden="true">+</span></button>
-        </div>
-      </section>
-
-      <section class="stamp-collection-section" aria-labelledby="stamp-collection-title">
-        <div class="section-heading stamp-collection-heading">
-          <div>
-            <p class="eyebrow">MILESTONES TO REMEMBER</p>
-            <h2 id="stamp-collection-title">Collected stamps</h2>
-          </div>
-          <span id="stamp-count" class="goal-count">0 stamps</span>
-        </div>
-        <div id="stamp-collection" class="stamp-collection-grid">
-          <p class="stamp-collection-empty">Reach your goal to reveal a destination-inspired stamp.</p>
+          <span class="empty-icon" aria-hidden="true">✦</span>
+          <h3>次に叶えたいことは？</h3>
+          <p>旅も、欲しいものも、やってみたい体験も。ここから始めよう。</p>
+          <button class="button button-primary" type="button" data-open-form>目標を追加する <span aria-hidden="true">＋</span></button>
         </div>
       </section>
 
@@ -464,52 +113,55 @@
         <div class="form-heading">
           <div>
             <p class="eyebrow">MAKE IT HAPPEN</p>
-            <h2 id="form-title">New goal</h2>
+            <h2 id="form-title">新しい目標を追加</h2>
           </div>
-          <span class="route66-shield form-route-shield" aria-hidden="true"><span>U.S.</span><strong>66</strong></span>
-          <p>Set a target and enter what you have saved.</p>
+          <p>叶えたい気持ちを、ひとつの目標に。</p>
         </div>
         <form id="goal-form">
+          <input id="initial-saved-amount" type="hidden" value="0">
           <label class="field field-destination">
-            <span>Name</span>
-            <input id="destination" name="destination" type="text" maxlength="60" placeholder="e.g. Kyoto trip, new camera" required>
+            <span>目標の名前</span>
+            <input id="destination" name="destination" type="text" maxlength="60" placeholder="例：京都旅行、カメラを買う" required>
           </label>
           <label class="field">
-            <span>Category</span>
+            <span>カテゴリ</span>
             <select id="goal-category" name="category">
-              <option value="travel">Travel</option>
-              <option value="item">Wishlist</option>
-              <option value="experience">Experience</option>
-              <option value="other">Other</option>
+              <option value="travel">旅行</option>
+              <option value="item">欲しいもの</option>
+              <option value="experience">やりたいこと</option>
+              <option value="other">その他</option>
             </select>
           </label>
           <label class="field">
-            <span>Target</span>
+            <span>目標金額</span>
             <span class="input-with-unit">
               <span aria-hidden="true">¥</span>
               <input id="target-amount" name="targetAmount" type="number" min="1" max="100000000" step="1" placeholder="80000" inputmode="numeric" required>
             </span>
           </label>
           <label class="field">
-            <span>Saved so far</span>
-            <span class="input-with-unit">
-              <span aria-hidden="true">¥</span>
-              <input id="initial-saved-amount" name="initialSavedAmount" type="number" min="0" max="100000000" step="1" placeholder="0" inputmode="numeric">
-            </span>
-          </label>
-          <label class="field">
-            <span>Deadline</span>
+            <span>目標の日</span>
             <input id="deadline" name="deadline" type="date" required>
           </label>
-          <button class="button button-primary submit-button" type="submit">Add goal <span aria-hidden="true">↗</span></button>
+          <button class="button button-primary submit-button" type="submit">旅行を追加 <span aria-hidden="true">↗</span></button>
         </form>
-        <p class="privacy-note"><span aria-hidden="true">▣</span> Saved on this device.</p>
+        <p class="privacy-note"><span aria-hidden="true">▣</span> データはこのブラウザーに保存されます。</p>
+      </section>
+
+      <section class="stamp-collection-section" aria-labelledby="stamp-collection-title">
+        <div class="section-heading stamp-collection-heading">
+          <div>
+            <p class="eyebrow">MILESTONES TO REMEMBER</p>
+            <h2 id="stamp-collection-title">集めたスタンプ</h2>
+          </div>
+          <span id="stamp-count" class="goal-count">0 stamps</span>
+        </div>
+        <div id="stamp-collection" class="stamp-collection-grid"></div>
       </section>
     </main>
 
     <footer class="footer">
       <span>tabi fund</span>
-      <a class="photo-credit" href="https://unsplash.com/license" target="_blank" rel="noreferrer">Sky photos: Unsplash</a>
       <span>MAKE ROOM FOR MORE JOURNEYS</span>
     </footer>
   </body>
